@@ -26,6 +26,33 @@
   </header>
 
   <main class="page-main">
+    <section class="content-card" id="preorder-builder-section">
+      <h2>Interactive Pre-Order Box Builder</h2>
+      <p>Filter our daily menu by category and add loaves, pastries, or group boxes to build a pickup list. Your selections save automatically in your browser and carry over to the <a href="contact.html">Contact &amp; Pre-Orders</a> form.</p>
+
+      <div class="filter-bar" role="group" aria-label="Filter bakery items by category">
+        <button type="button" class="filter-btn active" data-category="all">All Items</button>
+        <button type="button" class="filter-btn" data-category="breads">Artisan Breads</button>
+        <button type="button" class="filter-btn" data-category="pastries">Pastries &amp; Cookies</button>
+        <button type="button" class="filter-btn" data-category="cakes">Cakes &amp; Assortments</button>
+      </div>
+
+      <div id="menu-builder-list" class="builder-grid" aria-live="polite"></div>
+
+      <div class="preorder-summary-panel" aria-live="polite">
+        <h3>Your Saved Pre-Order Box</h3>
+        <ul id="preorder-summary-list" class="summary-list">
+          <li>Your pre-order box is currently empty. Select any item above to build your pickup list.</li>
+        </ul>
+        <p id="preorder-total" class="box-total-line">Estimated Pickup Total: $0.00 (0 items)</p>
+        <div class="box-actions">
+          <a href="contact.html" class="submit-btn">Send Box to Pre-Order Form</a>
+          <button type="button" id="clear-box-btn" class="secondary-btn">Clear Box</button>
+        </div>
+        <p id="box-storage-note" class="storage-note"></p>
+      </div>
+    </section>
+
     <section class="content-card">
       <h2>Signature Loaf</h2>
       <figure class="loaf-figure">
@@ -69,5 +96,6 @@
   <footer class="site-footer">
     <p>&copy; 2026 North Star Bakery. 412 Maple Street | (555) 234-8910</p>
   </footer>
+  <script src="script.js"></script>
 </body>
 </html>

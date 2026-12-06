@@ -1,10 +1,14 @@
-/* North Star Bakery — Touchstone 3 Visual Design & Responsive Layout */
+/* North Star Bakery — Touchstone 4 Visual Design, Responsive Layout & Interactivity */
 :root {
   --bg-cream: #FFF8F0;
   --surface-white: #FFFFFF;
   --brand-brown: #5A321E;
   --accent-amber: #C46D3B;
   --ink-charcoal: #241F1C;
+  --error-red: #9E2A2B;
+  --error-bg: #FDF2F2;
+  --success-green: #2B5B3F;
+  --success-bg: #F1F8F4;
 }
 
 * {
@@ -125,6 +129,14 @@ video {
   color: var(--brand-brown);
 }
 
+.content-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  color: var(--brand-brown);
+}
+
 .content-card p {
   margin-top: 0;
   margin-bottom: 0.85rem;
@@ -173,7 +185,172 @@ video {
   border-radius: 6px;
 }
 
-/* Form Styling (Mobile-First Flex Column) */
+/* Interactive Menu Filter & Pre-Order Box Builder (products.html) */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 0.9rem;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brand-brown);
+  background-color: var(--bg-cream);
+  border: 1px solid var(--brand-brown);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn:focus,
+.filter-btn.active {
+  background-color: var(--brand-brown);
+  color: var(--surface-white);
+}
+
+.builder-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.menu-picker-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-cream);
+  border: 1px solid #E6D5C3;
+  border-radius: 6px;
+}
+
+.menu-item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.menu-item-title {
+  font-weight: 700;
+  color: var(--brand-brown);
+}
+
+.menu-item-cat {
+  font-size: 0.88rem;
+  color: var(--ink-charcoal);
+}
+
+.add-box-btn {
+  align-self: flex-start;
+  padding: 0.45rem 0.9rem;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--surface-white);
+  background-color: var(--accent-amber);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-box-btn:hover,
+.add-box-btn:focus {
+  background-color: var(--brand-brown);
+}
+
+.preorder-summary-panel {
+  padding: 1rem;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--accent-amber);
+  border-radius: 6px;
+}
+
+.summary-list {
+  list-style: none;
+  margin: 0.5rem 0 0.85rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.summary-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background-color: var(--surface-white);
+  border: 1px solid #E6D5C3;
+  border-radius: 4px;
+  margin-bottom: 0;
+}
+
+.remove-item-btn {
+  padding: 0.25rem 0.6rem;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand-brown);
+  background-color: var(--bg-cream);
+  border: 1px solid var(--brand-brown);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.remove-item-btn:hover,
+.remove-item-btn:focus {
+  background-color: var(--brand-brown);
+  color: var(--surface-white);
+}
+
+.box-total-line {
+  font-weight: 700;
+  color: var(--brand-brown);
+  margin-bottom: 0.75rem;
+}
+
+.box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.secondary-btn {
+  padding: 0.65rem 1.1rem;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brand-brown);
+  background-color: var(--surface-white);
+  border: 1px solid var(--brand-brown);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.secondary-btn:hover,
+.secondary-btn:focus {
+  background-color: var(--brand-brown);
+  color: var(--surface-white);
+}
+
+.storage-note {
+  margin-top: 0.65rem;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  color: var(--success-green);
+  font-weight: 700;
+}
+
+/* Form Styling & JavaScript Validation Feedback (contact.html) */
 .order-form {
   display: flex;
   flex-direction: column;
@@ -220,6 +397,57 @@ video {
   background-color: var(--surface-white);
   border: 1px solid var(--brand-brown);
   border-radius: 4px;
+}
+
+.field-group input.input-invalid,
+.field-group select.input-invalid,
+.field-group textarea.input-invalid {
+  border: 2px solid var(--error-red);
+  background-color: var(--error-bg);
+}
+
+.field-error {
+  display: block;
+  min-height: 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--error-red);
+}
+
+.form-status-banner {
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.form-status-banner.is-hidden {
+  display: none;
+}
+
+.form-status-banner.status-info {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--accent-amber);
+  color: var(--brand-brown);
+}
+
+.form-status-banner.status-error {
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-red);
+  color: var(--error-red);
+}
+
+.form-status-banner.status-success {
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-green);
+  color: var(--success-green);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
 }
 
 .submit-btn {
@@ -275,5 +503,14 @@ video {
 
   .content-card {
     padding: 1.5rem 1.75rem;
+  }
+
+  .menu-picker-item {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .add-box-btn {
+    align-self: center;
   }
 }
